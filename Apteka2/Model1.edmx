@@ -1,0 +1,477 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище PharmacyModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "Pharmacy.dbo.LekarstvaBezRecepta" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="LekarstvaBezRecepta">
+          <Key>
+            <PropertyRef Name="Код лекарства" />
+            <PropertyRef Name="Вид" />
+            <PropertyRef Name="Цена" />
+          </Key>
+          <Property Name="Код лекарства" Type="int" Nullable="false" />
+          <Property Name="Вид" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Цена" Type="decimal" Precision="19" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Лекарства">
+          <Key>
+            <PropertyRef Name="Kod_Lekarstva" />
+          </Key>
+          <Property Name="Kod_Lekarstva" Type="int" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Tip" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Vid" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Cena" Type="decimal" Precision="19" Scale="2" Nullable="false" />
+          <Property Name="Img" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="Покупатели">
+          <Key>
+            <PropertyRef Name="Kod_Pokupatela" />
+          </Key>
+          <Property Name="Kod_Pokupatela" Type="int" Nullable="false" />
+          <Property Name="Familia" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Imya" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Otchestvo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Gorod" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="Telephon" Type="nvarchar" MaxLength="25" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Продавцы">
+          <Key>
+            <PropertyRef Name="Kod_Prodavca" />
+          </Key>
+          <Property Name="Kod_Prodavca" Type="int" Nullable="false" />
+          <Property Name="Familia" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Imya" Type="nvarchar" MaxLength="50" />
+          <Property Name="Otchestvo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Data_postupleniya" Type="date" Nullable="false" />
+          <Property Name="Data_rozhdenia" Type="date" Nullable="false" />
+          <Property Name="Obrazovania" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Продажи лекарств">
+          <Key>
+            <PropertyRef Name="Kod_Prodaji_Lekarstv" />
+          </Key>
+          <Property Name="Kod_Prodaji_Lekarstv" Type="int" Nullable="false" />
+          <Property Name="Kod_Lecarstva" Type="int" Nullable="false" />
+          <Property Name="Kod_Recepta" Type="int" />
+          <Property Name="Kod_Prodavca" Type="int" Nullable="false" />
+          <Property Name="Kod_Pokupatelya" Type="int" />
+          <Property Name="Data" Type="date" Nullable="false" />
+          <Property Name="Kolichestvo" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Рецепт">
+          <Key>
+            <PropertyRef Name="Kod_Recepta" />
+          </Key>
+          <Property Name="Kod_Recepta" Type="int" Nullable="false" />
+          <Property Name="Kod_Pokupatela" Type="int" />
+          <Property Name="Data_vydachi" Type="date" Nullable="false" />
+          <Property Name="VIO_bolinogo" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="VIO_Vracha" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Diagnoz_pacienta" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__Продажи л__Kod_P__0E6E26BF">
+          <End Role="Продавцы" Type="Self.Продавцы" Multiplicity="1" />
+          <End Role="Продажи лекарств" Type="Self.Продажи лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Продавцы">
+              <PropertyRef Name="Kod_Prodavca" />
+            </Principal>
+            <Dependent Role="Продажи лекарств">
+              <PropertyRef Name="Kod_Prodavca" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи л__Kod_P__0F624AF8">
+          <End Role="Покупатели" Type="Self.Покупатели" Multiplicity="0..1" />
+          <End Role="Продажи лекарств" Type="Self.Продажи лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Покупатели">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Principal>
+            <Dependent Role="Продажи лекарств">
+              <PropertyRef Name="Kod_Pokupatelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи л__Kod_R__0D7A0286">
+          <End Role="Рецепт" Type="Self.Рецепт" Multiplicity="0..1" />
+          <End Role="Продажи лекарств" Type="Self.Продажи лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Рецепт">
+              <PropertyRef Name="Kod_Recepta" />
+            </Principal>
+            <Dependent Role="Продажи лекарств">
+              <PropertyRef Name="Kod_Recepta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Продажи лекарств_Лекарства">
+          <End Role="Лекарства" Type="Self.Лекарства" Multiplicity="1" />
+          <End Role="Продажи лекарств" Type="Self.Продажи лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Лекарства">
+              <PropertyRef Name="Kod_Lekarstva" />
+            </Principal>
+            <Dependent Role="Продажи лекарств">
+              <PropertyRef Name="Kod_Lecarstva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Рецепт_Покупатели">
+          <End Role="Покупатели" Type="Self.Покупатели" Multiplicity="0..1" />
+          <End Role="Рецепт" Type="Self.Рецепт" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Покупатели">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Principal>
+            <Dependent Role="Рецепт">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище PharmacyModelContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Лекарства" EntityType="Self.Лекарства" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Покупатели" EntityType="Self.Покупатели" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Продавцы" EntityType="Self.Продавцы" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Продажи лекарств" EntityType="Self.Продажи лекарств" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Рецепт" EntityType="Self.Рецепт" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LekarstvaBezRecepta" EntityType="Self.LekarstvaBezRecepta" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [LekarstvaBezRecepta].[Код лекарства] AS [Код лекарства], 
+    [LekarstvaBezRecepta].[Вид] AS [Вид], 
+    [LekarstvaBezRecepta].[Цена] AS [Цена]
+    FROM [dbo].[LekarstvaBezRecepta] AS [LekarstvaBezRecepta]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__Продажи л__Kod_P__0E6E26BF" Association="Self.FK__Продажи л__Kod_P__0E6E26BF">
+            <End Role="Продавцы" EntitySet="Продавцы" />
+            <End Role="Продажи лекарств" EntitySet="Продажи лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи л__Kod_P__0F624AF8" Association="Self.FK__Продажи л__Kod_P__0F624AF8">
+            <End Role="Покупатели" EntitySet="Покупатели" />
+            <End Role="Продажи лекарств" EntitySet="Продажи лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи л__Kod_R__0D7A0286" Association="Self.FK__Продажи л__Kod_R__0D7A0286">
+            <End Role="Рецепт" EntitySet="Рецепт" />
+            <End Role="Продажи лекарств" EntitySet="Продажи лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Продажи лекарств_Лекарства" Association="Self.FK_Продажи лекарств_Лекарства">
+            <End Role="Лекарства" EntitySet="Лекарства" />
+            <End Role="Продажи лекарств" EntitySet="Продажи лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Рецепт_Покупатели" Association="Self.FK_Рецепт_Покупатели">
+            <End Role="Покупатели" EntitySet="Покупатели" />
+            <End Role="Рецепт" EntitySet="Рецепт" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PharmacyModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Лекарства">
+          <Key>
+            <PropertyRef Name="Kod_Lekarstva" />
+          </Key>
+          <Property Name="Kod_Lekarstva" Type="Int32" Nullable="false" />
+          <Property Name="Nazvanie" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Tip" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Vid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Cena" Type="Decimal" Precision="19" Scale="2" Nullable="false" />
+          <Property Name="Img" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Продажи_лекарств" Relationship="Self.FK_Продажи_лекарств_Лекарства" FromRole="Лекарства" ToRole="Продажи_лекарств" />
+        </EntityType>
+        <EntityType Name="Покупатели">
+          <Key>
+            <PropertyRef Name="Kod_Pokupatela" />
+          </Key>
+          <Property Name="Kod_Pokupatela" Type="Int32" Nullable="false" />
+          <Property Name="Familia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Imya" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Adres" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Gorod" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telephon" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Продажи_лекарств" Relationship="Self.FK__Продажи_л__Kod_P__0F624AF8" FromRole="Покупатели" ToRole="Продажи_лекарств" />
+          <NavigationProperty Name="Рецепт" Relationship="Self.FK_Рецепт_Покупатели" FromRole="Покупатели" ToRole="Рецепт" />
+        </EntityType>
+        <EntityType Name="Продавцы">
+          <Key>
+            <PropertyRef Name="Kod_Prodavca" />
+          </Key>
+          <Property Name="Kod_Prodavca" Type="Int32" Nullable="false" />
+          <Property Name="Familia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Imya" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Data_postupleniya" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Data_rozhdenia" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Obrazovania" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Продажи_лекарств" Relationship="Self.FK__Продажи_л__Kod_P__0E6E26BF" FromRole="Продавцы" ToRole="Продажи_лекарств" />
+        </EntityType>
+        <EntityType Name="Продажи_лекарств">
+          <Key>
+            <PropertyRef Name="Kod_Prodaji_Lekarstv" />
+          </Key>
+          <Property Name="Kod_Prodaji_Lekarstv" Type="Int32" Nullable="false" />
+          <Property Name="Kod_Lecarstva" Type="Int32" Nullable="false" />
+          <Property Name="Kod_Recepta" Type="Int32" />
+          <Property Name="Kod_Prodavca" Type="Int32" Nullable="false" />
+          <Property Name="Kod_Pokupatelya" Type="Int32" />
+          <Property Name="Data" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Kolichestvo" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Лекарства" Relationship="Self.FK_Продажи_лекарств_Лекарства" FromRole="Продажи_лекарств" ToRole="Лекарства" />
+          <NavigationProperty Name="Покупатели" Relationship="Self.FK__Продажи_л__Kod_P__0F624AF8" FromRole="Продажи_лекарств" ToRole="Покупатели" />
+          <NavigationProperty Name="Продавцы" Relationship="Self.FK__Продажи_л__Kod_P__0E6E26BF" FromRole="Продажи_лекарств" ToRole="Продавцы" />
+          <NavigationProperty Name="Рецепт" Relationship="Self.FK__Продажи_л__Kod_R__0D7A0286" FromRole="Продажи_лекарств" ToRole="Рецепт" />
+        </EntityType>
+        <EntityType Name="Рецепт">
+          <Key>
+            <PropertyRef Name="Kod_Recepta" />
+          </Key>
+          <Property Name="Kod_Recepta" Type="Int32" Nullable="false" />
+          <Property Name="Kod_Pokupatela" Type="Int32" />
+          <Property Name="Data_vydachi" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="VIO_bolinogo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="VIO_Vracha" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Diagnoz_pacienta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Покупатели" Relationship="Self.FK_Рецепт_Покупатели" FromRole="Рецепт" ToRole="Покупатели" />
+          <NavigationProperty Name="Продажи_лекарств" Relationship="Self.FK__Продажи_л__Kod_R__0D7A0286" FromRole="Рецепт" ToRole="Продажи_лекарств" />
+        </EntityType>
+        <EntityType Name="LekarstvaBezRecepta">
+          <Key>
+            <PropertyRef Name="Код_лекарства" />
+            <PropertyRef Name="Вид" />
+            <PropertyRef Name="Цена" />
+          </Key>
+          <Property Name="Код_лекарства" Type="Int32" Nullable="false" />
+          <Property Name="Вид" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Цена" Type="Decimal" Precision="19" Scale="2" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Продажи_лекарств_Лекарства">
+          <End Role="Лекарства" Type="Self.Лекарства" Multiplicity="1" />
+          <End Role="Продажи_лекарств" Type="Self.Продажи_лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Лекарства">
+              <PropertyRef Name="Kod_Lekarstva" />
+            </Principal>
+            <Dependent Role="Продажи_лекарств">
+              <PropertyRef Name="Kod_Lecarstva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи_л__Kod_P__0F624AF8">
+          <End Role="Покупатели" Type="Self.Покупатели" Multiplicity="0..1" />
+          <End Role="Продажи_лекарств" Type="Self.Продажи_лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Покупатели">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Principal>
+            <Dependent Role="Продажи_лекарств">
+              <PropertyRef Name="Kod_Pokupatelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Рецепт_Покупатели">
+          <End Role="Покупатели" Type="Self.Покупатели" Multiplicity="0..1" />
+          <End Role="Рецепт" Type="Self.Рецепт" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Покупатели">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Principal>
+            <Dependent Role="Рецепт">
+              <PropertyRef Name="Kod_Pokupatela" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи_л__Kod_P__0E6E26BF">
+          <End Role="Продавцы" Type="Self.Продавцы" Multiplicity="1" />
+          <End Role="Продажи_лекарств" Type="Self.Продажи_лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Продавцы">
+              <PropertyRef Name="Kod_Prodavca" />
+            </Principal>
+            <Dependent Role="Продажи_лекарств">
+              <PropertyRef Name="Kod_Prodavca" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Продажи_л__Kod_R__0D7A0286">
+          <End Role="Рецепт" Type="Self.Рецепт" Multiplicity="0..1" />
+          <End Role="Продажи_лекарств" Type="Self.Продажи_лекарств" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Рецепт">
+              <PropertyRef Name="Kod_Recepta" />
+            </Principal>
+            <Dependent Role="Продажи_лекарств">
+              <PropertyRef Name="Kod_Recepta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PharmacyEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Лекарства" EntityType="Self.Лекарства" />
+          <EntitySet Name="Покупатели" EntityType="Self.Покупатели" />
+          <EntitySet Name="Продавцы" EntityType="Self.Продавцы" />
+          <EntitySet Name="Продажи_лекарств" EntityType="Self.Продажи_лекарств" />
+          <EntitySet Name="Рецепт" EntityType="Self.Рецепт" />
+          <EntitySet Name="LekarstvaBezRecepta" EntityType="Self.LekarstvaBezRecepta" />
+          <AssociationSet Name="FK_Продажи_лекарств_Лекарства" Association="Self.FK_Продажи_лекарств_Лекарства">
+            <End Role="Лекарства" EntitySet="Лекарства" />
+            <End Role="Продажи_лекарств" EntitySet="Продажи_лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи_л__Kod_P__0F624AF8" Association="Self.FK__Продажи_л__Kod_P__0F624AF8">
+            <End Role="Покупатели" EntitySet="Покупатели" />
+            <End Role="Продажи_лекарств" EntitySet="Продажи_лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Рецепт_Покупатели" Association="Self.FK_Рецепт_Покупатели">
+            <End Role="Покупатели" EntitySet="Покупатели" />
+            <End Role="Рецепт" EntitySet="Рецепт" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи_л__Kod_P__0E6E26BF" Association="Self.FK__Продажи_л__Kod_P__0E6E26BF">
+            <End Role="Продавцы" EntitySet="Продавцы" />
+            <End Role="Продажи_лекарств" EntitySet="Продажи_лекарств" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Продажи_л__Kod_R__0D7A0286" Association="Self.FK__Продажи_л__Kod_R__0D7A0286">
+            <End Role="Рецепт" EntitySet="Рецепт" />
+            <End Role="Продажи_лекарств" EntitySet="Продажи_лекарств" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище PharmacyModelContainer" CdmEntityContainer="PharmacyEntities">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="PharmacyModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Лекарства">
+            <EntityTypeMapping TypeName="PharmacyModel.Лекарства">
+              <MappingFragment StoreEntitySet="Лекарства">
+                <ScalarProperty Name="Kod_Lekarstva" ColumnName="Kod_Lekarstva" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="Tip" ColumnName="Tip" />
+                <ScalarProperty Name="Vid" ColumnName="Vid" />
+                <ScalarProperty Name="Cena" ColumnName="Cena" />
+                <ScalarProperty Name="Img" ColumnName="Img" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Покупатели">
+            <EntityTypeMapping TypeName="PharmacyModel.Покупатели">
+              <MappingFragment StoreEntitySet="Покупатели">
+                <ScalarProperty Name="Kod_Pokupatela" ColumnName="Kod_Pokupatela" />
+                <ScalarProperty Name="Familia" ColumnName="Familia" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Gorod" ColumnName="Gorod" />
+                <ScalarProperty Name="Telephon" ColumnName="Telephon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Продавцы">
+            <EntityTypeMapping TypeName="PharmacyModel.Продавцы">
+              <MappingFragment StoreEntitySet="Продавцы">
+                <ScalarProperty Name="Kod_Prodavca" ColumnName="Kod_Prodavca" />
+                <ScalarProperty Name="Familia" ColumnName="Familia" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Data_postupleniya" ColumnName="Data_postupleniya" />
+                <ScalarProperty Name="Data_rozhdenia" ColumnName="Data_rozhdenia" />
+                <ScalarProperty Name="Obrazovania" ColumnName="Obrazovania" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Продажи_лекарств">
+            <EntityTypeMapping TypeName="PharmacyModel.Продажи_лекарств">
+              <MappingFragment StoreEntitySet="Продажи лекарств">
+                <ScalarProperty Name="Kod_Prodaji_Lekarstv" ColumnName="Kod_Prodaji_Lekarstv" />
+                <ScalarProperty Name="Kod_Lecarstva" ColumnName="Kod_Lecarstva" />
+                <ScalarProperty Name="Kod_Recepta" ColumnName="Kod_Recepta" />
+                <ScalarProperty Name="Kod_Prodavca" ColumnName="Kod_Prodavca" />
+                <ScalarProperty Name="Kod_Pokupatelya" ColumnName="Kod_Pokupatelya" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="Kolichestvo" ColumnName="Kolichestvo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Рецепт">
+            <EntityTypeMapping TypeName="PharmacyModel.Рецепт">
+              <MappingFragment StoreEntitySet="Рецепт">
+                <ScalarProperty Name="Kod_Recepta" ColumnName="Kod_Recepta" />
+                <ScalarProperty Name="Kod_Pokupatela" ColumnName="Kod_Pokupatela" />
+                <ScalarProperty Name="Data_vydachi" ColumnName="Data_vydachi" />
+                <ScalarProperty Name="VIO_bolinogo" ColumnName="VIO_bolinogo" />
+                <ScalarProperty Name="VIO_Vracha" ColumnName="VIO_Vracha" />
+                <ScalarProperty Name="Diagnoz_pacienta" ColumnName="Diagnoz_pacienta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LekarstvaBezRecepta">
+            <EntityTypeMapping TypeName="PharmacyModel.LekarstvaBezRecepta">
+              <MappingFragment StoreEntitySet="LekarstvaBezRecepta">
+                <ScalarProperty Name="Код_лекарства" ColumnName="Код лекарства" />
+                <ScalarProperty Name="Вид" ColumnName="Вид" />
+                <ScalarProperty Name="Цена" ColumnName="Цена" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
